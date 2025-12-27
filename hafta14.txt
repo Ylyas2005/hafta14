@@ -1,0 +1,18 @@
+create procedure alinan_sut_aylik
+(@t1 date, @t2 date)
+as begin
+select sum(sut_tutar)
+from alinan_sut
+where tarih between @t1 and  @t2
+
+end
+______________________________________________________
+
+SELECT     SUM(sut_fiyat)as ilyas, SUM(sut_tutar) , SUM (urun_tutar) 
+FROM (alinan_sut 
+INNER JOIN verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu)
+
+
+
+_________________________________________________________
+exec alinan_sut_aylik '2015-04-01' , '2015-04-30'    
